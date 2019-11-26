@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:module_2_home_task/utils.dart';
 
 void main() => runApp(MyApp());
 
@@ -18,6 +19,7 @@ class MyHomePage extends StatelessWidget {
   MyHomePage({this.titleText});
 
   final String titleText;
+  String dataFromPrevScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -27,85 +29,11 @@ class MyHomePage extends StatelessWidget {
       ),
       body: Container(
         color: Colors.yellow,
-        child: ListView(
-          children: <Widget>[
-            // TODO why it doesn't work ?
-            InkWell(
-              onTap: ()=>{},
-              splashColor: Colors.red,
-              child: Card(
-                elevation: 16,
-                child: (ListTile(
-                  leading: FlutterLogo(size: 56.0),
-                  title: Text("Android is better than iOS"),
-                  subtitle: Text('iOS must die'),
-                  trailing: Icon(Icons.delete),
-                )),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Container(
-                color: Colors.white,
-                child: Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: ListTile(
-                    leading: Icon(Icons.error),
-                    title: Text("Android is better than iOS"),
-                    subtitle: Text('iOS must die'),
-                    trailing: Icon(Icons.remove),
-                    dense: true,
-                  ),
-                ),
-              ),
-            ),
-            Container(
-              child: SizedBox(
-                child: Row(
-                  children: <Widget>[
-                    Flexible(
-                      flex: 1,
-                        child: FlutterLogo(
-                      size: 100,
-                    )),
-                    Flexible(
-                      flex: 2,
-                        child: FlutterLogo(
-                      size: 100,
-                    )),
-                    Flexible(
-                      flex: 3,
-                        child: Container(
-                          decoration: BoxDecoration(
-                           borderRadius: BorderRadius.all(Radius.circular(8)),
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.red,
-                                Colors.cyan,
-                                Colors.grey,
-                                Colors.yellow,
-                              ],
-                            ),
-                          ),
-                          child: FlutterLogo(
-                      size: 100,
-                    ),
-                        )),
-                    Flexible(
-                      flex: 2,
-                        child: FlutterLogo(
-                      size: 100,
-                    )),
-                    Flexible(
-                      flex: 1,
-                        child: FlutterLogo(
-                      size: 100,
-                    )),
-                  ],
-                ),
-              ),
-            )
-          ],
+        child: Center(
+          child: Text(
+            dataFromPrevScreen ?? "Press button below ",
+            style: TextStyle(color: Colors.white),
+          ),
         ),
 //
       ),
@@ -114,7 +42,66 @@ class MyHomePage extends StatelessWidget {
         child: Icon(Icons.add),
         backgroundColor: Colors.blue,
         splashColor: Colors.red,
-        onPressed: () {},
+        onPressed: () async {
+          dataFromPrevScreen = await Navigator.of(context).push(SlideRightRoute(page: SecondPage(pageTitle: "Second Page")));
+          if (dataFromPrevScreen != null) {
+            showDialogWithParam(context, dataFromPrevScreen);
+          }
+        },
+      ),
+    );
+  }
+}
+
+class SecondPage extends StatelessWidget {
+  SecondPage({this.pageTitle});
+
+  final String pageTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(pageTitle)),
+      body: Container(
+        color: Colors.blue,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.max,
+          children: <Widget>[
+            Center(
+              child: Text(
+                "By clicking on Button you will go back and confirm that Android is better than iOS",
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 50, left: 50),
+              child: MaterialButton(
+                minWidth: double.infinity,
+                textColor: Colors.white,
+                color: Colors.yellow,
+                child: Text("Return 42"),
+                onPressed: () async {
+                  bool result = await showDialogWithParam(context, "Return 42");
+                  if (result) {
+                    Navigator.of(context).pop("42");
+                  }
+                },
+              ),
+            ),
+            CupertinoButton(
+              color: Colors.yellow,
+              child: Text("Return AbErVaLlG"),
+              onPressed: () async {
+                bool result = await showDialogWithParam(context, "Return AbErVaLlG");
+                if (result) {
+                  Navigator.of(context).pop("AbErVaLlG");
+                }
+              },
+            )
+          ],
+        ),
       ),
     );
   }
