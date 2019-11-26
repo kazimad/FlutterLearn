@@ -23,31 +23,36 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(titleText),
-      ),
-      body: Container(
-        color: Colors.yellow,
-        child: Center(
-          child: Text(
-            dataFromPrevScreen ?? "Press button below ",
-            style: TextStyle(color: Colors.white),
-          ),
+    return WillPopScope(
+      onWillPop: () => showOkDialog(context,dataFromPrevScreen),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(titleText),
         ),
+        body: Container(
+          color: Colors.yellow,
+          child: Center(
+            child: Text(
+              dataFromPrevScreen ?? "Press button below ",
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
 //
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.add),
-        backgroundColor: Colors.blue,
-        splashColor: Colors.red,
-        onPressed: () async {
-          dataFromPrevScreen = await Navigator.of(context).push(SlideRightRoute(page: SecondPage(pageTitle: "Second Page")));
-          if (dataFromPrevScreen != null) {
-            showDialogWithParam(context, dataFromPrevScreen);
-          }
-        },
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        floatingActionButton: FloatingActionButton(
+          child: Icon(Icons.add),
+          backgroundColor: Colors.blue,
+          splashColor: Colors.red,
+          onPressed: () async {
+            // TODO why it doesn't work
+//          dataFromPrevScreen = await Navigator.of(context).push(SlideRightRoute(page: SecondPage(pageTitle: "Second Page")));
+            dataFromPrevScreen = await Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => SecondPage(pageTitle: "SecondPage")));
+            if (dataFromPrevScreen != null) {
+              showDialogWithParam(context, dataFromPrevScreen);
+            }
+          },
+        ),
       ),
     );
   }
@@ -83,6 +88,7 @@ class SecondPage extends StatelessWidget {
                 color: Colors.yellow,
                 child: Text("Return 42"),
                 onPressed: () async {
+                  // TODO cant close dialog in the previous screen
                   bool result = await showDialogWithParam(context, "Return 42");
                   if (result) {
                     Navigator.of(context).pop("42");

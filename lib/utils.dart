@@ -28,7 +28,7 @@ navigateBack(BuildContext context, String whatToReturn, [String command]) {
   }
 }
 
-showOkDialog(BuildContext context, String data) {
+showOkDialog(BuildContext context, [String data]) {
   showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -62,7 +62,7 @@ Future<bool> showDialogWithParam(BuildContext context, String data) =>
                     child: Text("true"),
                   ),
                   MaterialButton(
-                    onPressed: () => Navigator.of(context).pop(false),
+                    onPressed: () => Navigator.pop(context, false),
                     child: Text("false"),
                   )
                 ])) ??
