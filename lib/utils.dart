@@ -49,7 +49,7 @@ showOkDialog(BuildContext context, [String data]) {
 Future<bool> showDialogWithParam(BuildContext context, String data) =>
     showDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (ctx) => AlertDialog(
                 backgroundColor: Colors.red,
                 title: Text("data to path back"),
                 content: Text(
@@ -58,11 +58,11 @@ Future<bool> showDialogWithParam(BuildContext context, String data) =>
                 ),
                 actions: <Widget>[
                   MaterialButton(
-                    onPressed: () => Navigator.of(context).pop(true),
+                    onPressed: () => Navigator.of(ctx).pop(true),
                     child: Text("true"),
                   ),
                   MaterialButton(
-                    onPressed: () => Navigator.pop(context, false),
+                    onPressed: () => Navigator.pop(ctx, false),
                     child: Text("false"),
                   )
                 ])) ??

@@ -89,7 +89,7 @@ class SecondPage extends StatelessWidget {
                 child: Text("Return 42"),
                 onPressed: () async {
                   // TODO cant close dialog in the previous screen
-                  bool result = await showDialogWithParam(context, "Return 42");
+                  final result = await showDialogWithParam(context, "Return 42");
                   if (result) {
                     Navigator.of(context).pop("42");
                   }
