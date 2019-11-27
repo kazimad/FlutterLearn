@@ -49,7 +49,7 @@ class MyHomePage extends StatelessWidget {
 //          dataFromPrevScreen = await Navigator.of(context).push(SlideRightRoute(page: SecondPage(pageTitle: "Second Page")));
             dataFromPrevScreen = await Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => SecondPage(pageTitle: "SecondPage")));
             if (dataFromPrevScreen != null) {
-              showDialogWithParam(context, dataFromPrevScreen);
+              showOkDialog(context, dataFromPrevScreen);
             }
           },
         ),
@@ -88,7 +88,6 @@ class SecondPage extends StatelessWidget {
                 color: Colors.yellow,
                 child: Text("Return 42"),
                 onPressed: () async {
-                  // TODO cant close dialog in the previous screen
                   final result = await showDialogWithParam(context, "Return 42");
                   if (result) {
                     Navigator.of(context).pop("42");

@@ -1,17 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+Future<SlideRightRoute>returnCustom(page){
+  return Future.value(SlideRightRoute(page: page));
+}
 class SlideRightRoute extends PageRouteBuilder {
   final Widget page;
 
   SlideRightRoute({this.page})
       : super(
-            pageBuilder: (
-              BuildContext context,
-              Animation<double> animation,
-              Animation<double> secondaryAnimation,
-            ) =>
-                page,
+            pageBuilder: (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) => page,
             transitionsBuilder: (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget widget) =>
                 SlideTransition(
                     position: Tween<Offset>(
