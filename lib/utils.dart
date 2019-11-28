@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:module_2_home_task/models/photo.dart';
 
 Future<SlideRightRoute>returnCustom(page){
   return Future.value(SlideRightRoute(page: page));
@@ -26,14 +27,14 @@ navigateBack(BuildContext context, String whatToReturn, [String command]) {
   }
 }
 
-showOkDialog(BuildContext context, [String data]) {
+showOkDialog(BuildContext context, [dynamic data]) {
   showDialog(
       context: context,
       builder: (context) => AlertDialog(
               backgroundColor: Colors.red,
-              title: Text(data != null ? "data from prew screen" : " empty data"),
+              title: Text(data != null ? "title from prew screen" : " empty data"),
               content: Text(
-                data ?? " ",
+                (data as Photo).title ?? " ",
                 style: TextStyle(color: Colors.white),
               ),
               actions: <Widget>[
