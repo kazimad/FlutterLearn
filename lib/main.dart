@@ -30,17 +30,17 @@ class MyHomePage extends StatelessWidget {
         child: ListView(
           children: <Widget>[
             // TODO why it doesn't work ?
-            InkWell(
-              onTap: ()=>{},
-              splashColor: Colors.red,
-              child: Card(
-                elevation: 16,
-                child: (ListTile(
+            Card(
+              elevation: 16,
+              child: InkWell(
+                onTap: () {},
+                splashColor: Colors.red,
+                child: ListTile(
                   leading: FlutterLogo(size: 56.0),
                   title: Text("Android is better than iOS"),
                   subtitle: Text('iOS must die'),
                   trailing: Icon(Icons.delete),
-                )),
+                ),
               ),
             ),
             Padding(
