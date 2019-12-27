@@ -48,8 +48,8 @@ class MyHomePage extends StatelessWidget {
           splashColor: Colors.red,
           onPressed: () async {
             // TODO why it doesn't work
-//          dataFromPrevScreen = await Navigator.of(context).push(SlideRightRoute(page: SecondPage(pageTitle: "Second Page")));
-            dataFromPrevScreen = await Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => SecondPage(pageTitle: "SecondPage")));
+          dataFromPrevScreen = await Navigator.of(context).push<String>(SlideRightRoute(page: SecondPage(pageTitle: "Second Page")));
+//            dataFromPrevScreen = await Navigator.of(context).push(MaterialPageRoute(builder: (ctx) => SecondPage(pageTitle: "SecondPage")));
             if (dataFromPrevScreen != null) {
               showOkDialog(context, dataFromPrevScreen);
             }

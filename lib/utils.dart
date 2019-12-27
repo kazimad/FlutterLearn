@@ -2,22 +2,22 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:module_2_home_task/models/photo.dart';
 
-Future<SlideRightRoute>returnCustom(page){
+Future<SlideRightRoute> returnCustom(page) {
   return Future.value(SlideRightRoute(page: page));
 }
-class SlideRightRoute extends PageRouteBuilder {
+
+class SlideRightRoute extends PageRouteBuilder<String> {
   final Widget page;
 
   SlideRightRoute({this.page})
       : super(
-            pageBuilder: (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) => page,
-            transitionsBuilder: (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget widget) =>
-                SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(1, 0),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: widget));
+            pageBuilder: (_, __, ___) => page,
+            transitionsBuilder: (_, Animation<double> animation, __, Widget widget) => SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(1, 0),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: widget));
 }
 
 navigateBack(BuildContext context, String whatToReturn, [String command]) {
